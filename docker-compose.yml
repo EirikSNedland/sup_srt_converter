@@ -1,0 +1,12 @@
+services:
+  converter:
+    build: .
+    container_name: sup-srt-converter
+    # Mount the root of your media directory to keep everything on the same filesystem
+    volumes:
+      - .:/app/media
+    environment:
+      - IMPORT_DIR=/app/media/import
+      - OUTPUT_DIR=/app/media/output
+      - LANGUAGE=en  # Supports: en, no, de, fr, es
+    restart: "no"
